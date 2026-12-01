@@ -20,8 +20,8 @@ app/test-results
 app/coverage
 
 # Local, generated or private
-container/
-dist-portable/
+/container/
+/dist-portable/
 site/_site/
 .claude/
 *.tmp.json
