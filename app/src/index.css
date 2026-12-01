@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Secondary greys darkened so small text meets WCAG AA (4.5:1) on the tinted backgrounds. */
+  --color-slate-400: #5f6f86;
+  --color-slate-500: #55657d;
+  --color-accent: #4f8cff;
+  --color-accent-strong: #2f6fe6;
+  --ease-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  color-scheme: light;
+  font-family:
+    Inter,
+    "SF Pro Text",
+    "Segoe UI Variable",
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    Roboto,
+    "Helvetica Neue",
+    sans-serif;
+  font-feature-settings: "cv11", "ss01";
+}
+
+body {
+  @apply text-slate-900 antialiased;
+  background: #eef2f9;
+}
+
+/* Glass surface used by the sidebar. Values from the design spec. */
+.glass {
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 24px 48px -24px rgba(30, 50, 100, 0.28),
+    0 8px 16px -12px rgba(30, 50, 100, 0.18);
+}
+
+/* Active nav pill: translucent accent with a soft glow. */
+.glass-pill {
+  background: rgba(79, 140, 255, 0.14);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 0 0 1px rgba(79, 140, 255, 0.28) inset,
+    0 8px 24px -10px rgba(79, 140, 255, 0.55);
+}
+
+/* Light sweep across primary buttons, only while hovered or focused (an always-running
+   animation keeps the compositor busy even when the app is idle). */
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.shimmer:hover::after,
+.shimmer:focus-visible::after {
+  animation: shimmer 1.4s ease-in-out 1;
+}
+@keyframes shimmer {
+  0%,
+  60% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/*
+ * Overlay-style scrollbars: invisible until you hover the area that scrolls,
+ * then a slim rounded thumb with no arrows or track.
+ * Chromium (WebView2, Edge, Chrome) uses the ::-webkit-scrollbar rules. Setting the
+ * standard scrollbar-width/scrollbar-color there would disable them, so those are
+ * only applied in browsers without ::-webkit-scrollbar support (Firefox).
+ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+*:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.28);
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(79, 140, 255, 0.55);
+}
+::-webkit-scrollbar-thumb:active {
+  background-color: rgba(79, 140, 255, 0.75);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  *:hover {
+    scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}

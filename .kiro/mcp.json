@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "dayfold-outlook-local": {
+      "command": "node",
+      "args": ["app/mcp-servers/outlook-local/build/index.js"],
+      "disabled": false
+    }
+  }
+}

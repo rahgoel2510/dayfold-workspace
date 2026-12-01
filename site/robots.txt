@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rahgoel2510.github.io/dayfold-workspace/sitemap.xml

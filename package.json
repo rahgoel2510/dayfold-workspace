@@ -1,0 +1,46 @@
+{
+  "name": "dayfold",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dayfold: privacy-first workspace (desktop, local server and browser) for urgent messages, action items and quick thoughts.",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "app",
+    "app/mcp-servers/outlook-local",
+    "app/server"
+  ],
+  "scripts": {
+    "start": "npm run build && npm run serve",
+    "serve": "node app/server/build/index.js",
+    "app": "node scripts/dayfold.mjs",
+    "container": "node scripts/container.mjs build",
+    "dev": "npm run mcp:build && npm run dev -w @dayfold/app",
+    "desktop": "npm run tauri -w @dayfold/app -- dev",
+    "build": "npm run build --workspaces --if-present",
+    "build:desktop": "npm run tauri -w @dayfold/app -- build",
+    "plan:scan": "npm run scan -w @dayfold/outlook-local-mcp --",
+    "mcp:build": "npm run build -w @dayfold/outlook-local-mcp",
+    "lint": "npm run lint -w @dayfold/app",
+    "format": "npm run format -w @dayfold/app",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "check": "npm run lint && npm run typecheck && npm run test",
+    "brand": "node app/scripts/process-logo.mjs && npm run tauri -w @dayfold/app -- icon src-tauri/app-icon.png",
+    "site:check": "node scripts/site-check.mjs",
+    "site:screenshots": "node scripts/site-screenshots.mjs",
+    "site:brand": "node scripts/site-brand.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahgoel2510/dayfold-workspace.git"
+  },
+  "homepage": "https://rahgoel2510.github.io/dayfold-workspace/",
+  "bugs": {
+    "url": "https://github.com/rahgoel2510/dayfold-workspace/issues"
+  }
+}

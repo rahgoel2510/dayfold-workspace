@@ -1,0 +1,17 @@
+**/node_modules
+**/dist
+**/build
+**/coverage
+**/test-results
+**/e2e-report
+app/src-tauri/target
+app/src-tauri/gen
+app/.local
+.git
+.github
+.kiro
+.env
+.env.*
+*.db
+*.log
+_*

@@ -1,0 +1,22 @@
+# docker compose up --build            -> http://localhost:8080
+# docker build --target test .        -> lint, typecheck, unit tests (fails the build on error)
+# docker compose run --rm e2e          -> browser end-to-end tests
+services:
+  web:
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  e2e:
+    profiles: ["test"]
+    build:
+      context: .
+      target: e2e
+    ipc: host

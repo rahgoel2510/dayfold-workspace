@@ -1,0 +1,56 @@
+[package]
+name = "dayfold"
+version = "0.1.0"
+description = "Privacy-first desktop daily planner for urgent messages, action items and secrets."
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "dayfold_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+aes-gcm = "0.10"
+argon2 = "0.5"
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+rand = "0.8"
+regex = "1"
+thiserror = "1"
+uuid = { version = "1", features = ["v4"] }
+zeroize = "1"
+keyring = "3"
+
+# One native credential backend per OS, so every platform builds from the same manifest.
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring = { version = "3", features = ["windows-native"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3", features = ["apple-native"] }
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+keyring = { version = "3", features = ["sync-secret-service", "crypto-rust"] }
+
+# Key derivation and ciphers are unusably slow without optimisation, even in dev builds.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3
+[profile.dev.package.aes-gcm]
+opt-level = 3
+[profile.dev.package.aes]
+opt-level = 3
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "s"

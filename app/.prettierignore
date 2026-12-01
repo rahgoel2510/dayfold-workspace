@@ -1,0 +1,10 @@
+dist
+node_modules
+src-tauri
+mcp-servers
+package-lock.json
+.local
+e2e-report
+test-results
+coverage
+server/build
