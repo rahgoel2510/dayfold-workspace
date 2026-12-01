@@ -1,0 +1,29 @@
+name: Docker image
+
+# Manual only. The Dockerfile is kept for Linux servers and for a future Docker or WSL machine;
+# the Windows app does not need it. Run it from Actions > Docker image > Run workflow.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  docker:
+    name: Container image
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: Dockerfile
+      - run: docker build --target test -t dayfold-test .
+      - run: docker build --target runtime -t dayfold .
+      - name: Run the image and check health and headers
+        run: |
+          docker run -d --name dayfold -p 8080:8080 dayfold
+          for i in $(seq 1 20); do curl -fs http://localhost:8080/healthz && break; sleep 1; done
+          curl -fsI http://localhost:8080/ | tee headers.txt
+          grep -i "content-security-policy" headers.txt
+          grep -i "x-content-type-options: nosniff" headers.txt
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/some/deep/link)" = 200
+          docker exec dayfold id -u | grep -vx 0

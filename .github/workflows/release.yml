@@ -62,8 +62,7 @@ jobs:
 
       - run: npm ci
 
-      - name: Check before building
-        run: npm run check
+      # No check step here: CI already runs it on every push to main, and these are expensive minutes.
 
       - name: Build the desktop app (installers)
         run: npm run build:desktop
