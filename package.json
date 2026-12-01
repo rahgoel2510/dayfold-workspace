@@ -4,7 +4,7 @@
   "private": true,
   "description": "Dayfold: privacy-first workspace (desktop, local server and browser) for urgent messages, action items and quick thoughts.",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "workspaces": [
     "app",

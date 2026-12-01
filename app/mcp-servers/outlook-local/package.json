@@ -5,12 +5,14 @@
   "type": "module",
   "description": "MCP server that reads the locally installed Outlook desktop client (no cloud API).",
   "main": "build/index.js",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node build/index.js",
     "scan": "npm run build && node build/scan-week.js",
-    "test": "npm run build && node --test build/test/",
+    "test": "npm run build && node --test \"build/test/**/*.test.js\"",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

@@ -6,12 +6,12 @@
   "description": "Local Dayfold server: serves the built app and the Outlook/Teams API on localhost only.",
   "main": "build/index.js",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node build/index.js",
-    "test": "npm run build && node --test build/test/",
+    "test": "npm run build && node --test \"build/test/**/*.test.js\"",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
