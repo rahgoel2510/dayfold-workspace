@@ -20,7 +20,20 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run check
+      - name: Lint, typecheck, unit tests
+        shell: bash
+        run: |
+          set +e
+          npm run check 2>&1 | tee check.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            # Job logs need a sign-in to read; annotations do not. Show what failed on the run page.
+            sed 's/\x1b\[[0-9;]*m//g' check.log \
+              | grep -E "(FAIL|✖|×|AssertionError|TypeError|ReferenceError|error TS|npm error|Error:)" \
+              | head -10 \
+              | while IFS= read -r line; do echo "::error title=check failed::${line:0:500}"; done
+          fi
+          exit "$code"
       - run: npm run build
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/main'

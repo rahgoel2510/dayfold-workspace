@@ -37,9 +37,9 @@ jobs:
           grep -q 'rel="canonical"' site/index.html
           grep -q 'application/ld+json' site/index.html
 
+      # Pages must be switched on once by hand (Settings > Pages > Source: GitHub Actions). A workflow
+      # cannot create the Pages site with its own token.
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
